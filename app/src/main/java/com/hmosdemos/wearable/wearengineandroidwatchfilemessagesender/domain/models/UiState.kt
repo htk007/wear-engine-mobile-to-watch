@@ -11,5 +11,7 @@ data class UiState(
     val messageState: MessageState = MessageState(),
     val fileState: FileState = FileState(),
     val receivedMessages: List<String> = emptyList(),
-    val logMessages: List<String> = emptyList()
+    val logMessages: List<String> = emptyList(),
+    val peerPackageName: String = "com.sample.trdtse.payment.lite",
+    val peerFingerPrint: String = "YOUR_WEARABLE_FINGERPRINT"
 )

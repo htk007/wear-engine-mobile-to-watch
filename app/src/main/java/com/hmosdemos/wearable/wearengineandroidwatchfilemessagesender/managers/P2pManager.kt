@@ -60,13 +60,9 @@ class P2pManager(context: Context) {
     }
 
 
-    fun setPeerPkgName() {
-        val peerPackageName: String? = "YOUR_WEARABLE_PACKAGE_NAME"
-        val peerFingerPrint: String? = "YOUR_WEARABLE_FINGERPRINT"
-
+    fun setPeerPkgName(peerPackageName: String, peerFingerPrint: String) {
         p2pClient.setPeerPkgName(peerPackageName)
         p2pClient.setPeerFingerPrint(peerFingerPrint)
-
     }
 
     fun pingDevice(

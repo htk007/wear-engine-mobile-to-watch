@@ -31,7 +31,10 @@ class MainViewModel(
     private var currentConnectedDevice: Device? = null
 
     init {
-        p2pManager.setPeerPkgName()
+        p2pManager.setPeerPkgName(
+            _uiState.value.peerPackageName,
+            _uiState.value.peerFingerPrint
+        )
         checkPermissionsAndLoadDevices()
     }
 
@@ -60,7 +63,7 @@ class MainViewModel(
         _uiState.value = _uiState.value.copy(
             deviceState = _uiState.value.deviceState.copy(selectedDevice = device)
         )
-
+        p2pManager.unregisterReceiver()
         p2pManager.registerReceiver(device, object : P2pManager.MessageListener {
             override fun onMessageReceived(message: String?) {
                 message?.let { msg ->
@@ -89,6 +92,26 @@ class MainViewModel(
         )
     }
 
+    fun updatePeerPackageName(text: String) {
+        _uiState.value = _uiState.value.copy(
+            peerPackageName = text
+        )
+        p2pManager.setPeerPkgName(
+            _uiState.value.peerPackageName,
+            _uiState.value.peerFingerPrint
+        )
+    }
+
+    fun updatePeerFingerPrint(text: String) {
+        _uiState.value = _uiState.value.copy(
+            peerFingerPrint = text
+        )
+        p2pManager.setPeerPkgName(
+            _uiState.value.peerPackageName,
+            _uiState.value.peerFingerPrint
+        )
+    }
+
     fun sendPing() {
         val selectedDevice = _uiState.value.deviceState.selectedDevice
         if (selectedDevice == null) {
@@ -96,9 +119,7 @@ class MainViewModel(
             return
         }
         viewModelScope.launch {
-            val peerPackageName: String? = "com.sample.trdtse.payment.lite"
-
-            p2pManager.pingDevice(selectedDevice, peerPackageName, { result ->
+            p2pManager.pingDevice(selectedDevice, _uiState.value.peerPackageName, { result ->
                 addLogMessage("Send Ping Result: $result")
             }, { error ->
                 addLogMessage("Ping failed: ${error.message}")

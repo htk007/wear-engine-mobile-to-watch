@@ -18,7 +18,9 @@ class DeviceManager(context: Context) {
         deviceClient.bondedDevices
             .addOnSuccessListener(OnSuccessListener { deviceList: MutableList<Device?>? ->
                 devices.clear()
-                devices.addAll(deviceList!!)
+                deviceList?.let {
+                    devices.addAll(it)
+                }
                 success.onSuccess(deviceList)
             })
             .addOnFailureListener(failure)

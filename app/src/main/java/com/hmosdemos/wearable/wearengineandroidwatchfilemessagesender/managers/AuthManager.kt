@@ -20,10 +20,10 @@ class AuthManager(context: Context) {
         authClient.checkPermissions(arrayOf<Permission>(Permission.DEVICE_MANAGER))
             .addOnSuccessListener(OnSuccessListener { permissions: Array<Boolean?>? ->
                 var allGranted = true
-                for (granted in permissions!!) {
-                    if (!granted!!) {
+                permissions?.forEach { granted ->
+                    if (granted == null || !granted) {
                         allGranted = false
-                        break
+                        return@forEach
                     }
                 }
                 callback.onResult(allGranted)
@@ -43,4 +43,3 @@ class AuthManager(context: Context) {
         }, Permission.DEVICE_MANAGER)
     }
 }
-
